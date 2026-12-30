@@ -1,6 +1,6 @@
 Package: ensanutMX
 Title: Descargar, Codificar y Corregir la ENSANUT Continua
-Version: 0.1.2
+Version: 0.1.3
 Authors@R:
     person("Miguel Ángel", "Martínez Ríos", , "p42538@correo.uia.mx", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-6101-4663"))
@@ -13,7 +13,7 @@ Description: Descarga las bases de la Encuesta Nacional de Salud y Nutrición
     Califica la escala de inseguridad hídrica HWISE sin confundir sus códigos
     especiales con respuestas y junta varios años con sus ponderadores
     ajustados para estimar por entidad. No incluye microdatos.
-License: MIT + file LICENSE
+License: AGPL-3
 Language: es
 URL: https://github.com/MiguelMarRios/ensanutMX
 BugReports: https://github.com/MiguelMarRios/ensanutMX/issues
