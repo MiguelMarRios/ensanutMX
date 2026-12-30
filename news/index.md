@@ -1,5 +1,11 @@
 # Changelog
 
+## ensanutMX 0.1.2
+
+- Al leer un archivo propio separado por comas, “1,250.4” se entiende
+  como mil doscientos cincuenta. En los separados por punto y coma, la
+  coma sigue siendo decimal.
+
 ## ensanutMX 0.1.1
 
 - El nombre lleva MX en mayúsculas: ahora es
