@@ -1,0 +1,20 @@
+url: https://miguelmarrios.github.io/ensanutMX/
+lang: es
+template:
+  bootstrap: 5
+  bslib:
+    bg: "#FFFFFF"
+    fg: "#2F3A33"
+    primary: "#8A3B2E"
+    navbar-bg: "#8A3B2E"
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Serif 4"}
+reference:
+- title: Descargar y leer
+  contents: [ensanut_disponible, buscar_ensanut, leer_ensanut, descargar_ensanut, preguntas_ensanut, menciono]
+- title: Inseguridad hídrica
+  contents: [agregar_hwise]
+- title: Varios años
+  contents: [apilar_ensanut]
+- title: Guardar
+  contents: [guardar_ensanut]

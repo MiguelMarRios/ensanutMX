@@ -1,0 +1,8 @@
+bibentry(
+  bibtype = "Manual",
+  title = "ensanutMX: Descargar, codificar y corregir la ENSANUT Continua",
+  author = person("Miguel \u00c1ngel", "Mart\u00ednez R\u00edos"),
+  year = "2026",
+  note = paste("Paquete de R, versi\u00f3n", meta$Version),
+  url = "https://github.com/MiguelMarRios/ensanutMX"
+)

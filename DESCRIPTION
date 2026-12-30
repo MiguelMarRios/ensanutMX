@@ -1,0 +1,28 @@
+Package: ensanutMX
+Title: Descargar, Codificar y Corregir la ENSANUT Continua
+Version: 0.1.1
+Authors@R:
+    person("Miguel Ángel", "Martínez Ríos", , "p42538@correo.uia.mx", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-6101-4663"))
+Description: Descarga las bases de la Encuesta Nacional de Salud y Nutrición
+    Continua (ENSANUT, 2020 a 2025) del sitio del Instituto Nacional de
+    Salud Pública y las entrega listas para usarse: nombres de columna
+    legibles en lugar de claves, respuestas en lugar de números, "no sabe" y
+    "no aplica" como vacíos y claves geográficas completas. Señala los
+    errores y deja elegir cuáles corregir, o entrega los datos crudos.
+    Califica la escala de inseguridad hídrica HWISE sin confundir sus códigos
+    especiales con respuestas y junta varios años con sus ponderadores
+    ajustados para estimar por entidad. No incluye microdatos.
+License: MIT + file LICENSE
+Language: es
+URL: https://github.com/MiguelMarRios/ensanutMX
+BugReports: https://github.com/MiguelMarRios/ensanutMX/issues
+Depends: R (>= 4.1.0)
+Imports: hwiseMX (>= 0.4.0), cli (>= 3.4.0), curl, encuestasMX (>= 0.5.0), stats, territorioMX, tools, utils
+Suggests: data.table, haven, knitr, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Remotes: MiguelMarRios/territorioMX, MiguelMarRios/contextoMX, MiguelMarRios/hwiseMX, MiguelMarRios/encuestasMX
+Encoding: UTF-8
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0
