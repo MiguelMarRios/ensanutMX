@@ -63,10 +63,10 @@ leer_ensanut <- function(anio, tabla = "hogar", codificar = TRUE, nombres = c("c
     avisar(mensajes, "i" = "El archivo no trae diccionario; uso el del INSP.")
     dic <- abrir_base(descargar_ensanut(anio, tabla, carpeta, mensajes = mensajes))$dic
   }
-  d <- d[!duplicated(names(d))]
+  sep <- attr(d, "sep"); d <- d[!duplicated(names(d))]; attr(d, "sep") <- sep
   dic$variables <- dic$variables[!duplicated(dic$variables$variable), ]
   dic <- completar_dic(dic, tabla, d)
-  d <- a_numeros(d, dic)
+  d <- a_numeros(d, dic); attr(d, "sep") <- NULL
   reg <- diseno_de(d, tabla)
   if (identical(reg$upm_original, "mi_upm")) { names(d)[names(d) == "mi_upm"] <- "upm"; dic$variables$variable[dic$variables$variable == "mi_upm"] <- "upm" }
   d <- geografia(d, anio)
@@ -148,6 +148,7 @@ leer_csv <- function(f) {
   names(d) <- gsub("^\ufeff|\"", "", names(d))
   # El archivo usa un espacio para lo que se saltó por pase
   d[] <- lapply(d, function(x) { x <- trimws(enc2utf8(x)); x[x == ""] <- NA; x })
+  attr(d, "sep") <- sep
   d
 }
 
@@ -156,7 +157,9 @@ a_numeros <- function(d, dic) {
   n <- dic$variables$variable[dic$variables$tipo == "N"]
   for (v in intersect(n, names(d))) {
     x <- d[[v]]; if (!is.character(x)) next
-    y <- if (any(grepl("^-?[0-9]*,[0-9]+$", x))) sub(",", ".", x, fixed = TRUE) else x
+    y <- x
+    # En un archivo separado por ";" la coma es decimal; en uno separado por "," s\u00f3lo puede ser de miles
+    if (any(grepl(",", x, fixed = TRUE))) y <- if (identical(attr(d, "sep"), ",")) { if (all(is.na(x) | grepl("^-?[0-9]{1,3}(,[0-9]{3})*([.][0-9]+)?$|^-?[0-9]*[.]?[0-9]+$", x))) gsub(",", "", x, fixed = TRUE) else x } else sub(",", ".", x, fixed = TRUE)
     if (all(is.na(y) | grepl("^-?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?$", y))) d[[v]] <- as.numeric(y)
   }
   d
