@@ -1,5 +1,11 @@
 # Changelog
 
+## ensanutMX 0.1.3
+
+- Cambia la licencia de MIT a AGPL-3. Para productos cerrados hay
+  licencia comercial con el autor, y los nombres y logos no van
+  incluidos: ver COMERCIAL.md.
+
 ## ensanutMX 0.1.2
 
 - Al leer un archivo propio separado por comas, “1,250.4” se entiende
